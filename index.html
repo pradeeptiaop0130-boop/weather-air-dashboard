@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather and Air Quality Monitoring Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav><strong>🌤️ AirWeather</strong> <a href="#search">Search</a> <a href="#about">Data sources</a></nav>
+    <h1>Weather and Air Quality Monitoring Dashboard</h1>
+    <p>Search for a city to see current conditions.</p>
+  </header>
+
+  <main>
+    <form id="search" novalidate>
+      <label for="city">City name</label>
+      <div class="row">
+        <input id="city" type="search" maxlength="80" placeholder="e.g. Sydney" autocomplete="off">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="matches" class="matches"></div>
+
+    <section id="dashboard" hidden>
+      <h2 id="place"></h2>
+      <div class="grid">
+        <article class="card" aria-labelledby="weather-title">
+          <h3 id="weather-title">Weather</h3>
+          <div id="weather" aria-live="polite"></div>
+        </article>
+        <article class="card" aria-labelledby="air-title">
+          <h3 id="air-title">Air quality</h3>
+          <div id="air" aria-live="polite"></div>
+        </article>
+      </div>
+      <button id="retry" type="button">Refresh data</button>
+    </section>
+
+    <footer id="about">
+      <p><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0).
+        Air quality: CAMS ENSEMBLE data provider, via
+        <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a>.
+        Location data based on <a href="https://www.geonames.org">GeoNames</a>.</p>
+      <p>Values are model estimates, not local sensor readings. They are shown rounded or as supplied, and are not health advice.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
